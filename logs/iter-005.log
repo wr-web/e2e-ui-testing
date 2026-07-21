@@ -1,0 +1,124 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+**PLAN**：队列最高优先级 pending 任务为 T26（P0，位置最上）。先置 `in_progress`。
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -15,9 +15,9 @@
+ | ID | 优先级 | 状态 | 研究主题 | 产出文件 |
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T24 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→微前端编排，共 24 篇） | —— |
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+-| T26 | P0 | pending | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
++| T26 | P0 | in_progress | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+ | T27 | P0 | pending | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | pending | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+
+[0m
+**RESEARCH**：webfetch 3 页（Chrome 官方博客 + W3C 规范 + Selenium 文档）。
+[0m% [0mWebFetch https://developer.chrome.com/blog/webdriver-bidi
+[0m% [0mWebFetch https://www.selenium.dev/documentation/webdriver/bidi/
+[0m% [0mWebFetch https://w3c.github.io/webdriver-bidi/
+[0m
+[0m$ [0mtail -5 /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+| T21 | 反自动化对抗四层：stealth evasions→rebrowser CDP 源码 patch，测试旁路优先，bot-blocked 独立归因 | 2026-07-21 | T21-anti-bot-detection-stealth.md |
+| T22 | e2e 安全集成：ZAP 代理被动扫描搭车 e2e 流量、storageState 双用、AF YAML+exitStatus CI 门禁 | 2026-07-21 | T22-e2e-security-testing-zap.md |
+| T23 | 画布类 e2e：断言语义状态优先像素、相对坐标事件流+shortcut、就绪信号、确定性渲染 render tests | 2026-07-21 | T23-wasm-canvas-webgl-e2e.md |
+| T24 | 微前端 e2e 编排：render/unmount 契约+mf-manifest 静态校验、挂载等待、黄金旅程三档环境、共享 fixture custodian | 2026-07-21 | T24-micro-frontend-e2e-orchestration.md |
+| T25 | 流式 SSR/RSC e2e：Suspense 三段式断言、300ms reveal 批窗不究次序、流内状态信号、route 延迟造乱序 | 2026-07-21 | T25-streaming-ssr-rsc-e2e.md |
+[0m
+[0m← [0mWrite knowledge/T26-webdriver-bidi-protocol.md
+Wrote file successfully.
+[0m
+[0m$ [0mwc -l /Users/rt/Documents/e2e-ui-testing/knowledge/T26-webdriver-bidi-protocol.md
+81 /Users/rt/Documents/e2e-ui-testing/knowledge/T26-webdriver-bidi-protocol.md
+[0m
+[0m$ [0mprintf '| T26 | WebDriver BiDi 新范式：WS 双向协议+事件订阅替代轮询断言、addIntercept CDP-free 拦截、userContext 协议级隔离 | 2026-07-21 | T26-webdriver-bidi-protocol.md |\n' >> /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+(no output)
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -15,9 +15,9 @@
+ | ID | 优先级 | 状态 | 研究主题 | 产出文件 |
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T24 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→微前端编排，共 24 篇） | —— |
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+-| T26 | P0 | in_progress | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
++| T26 | P0 | done | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+ | T27 | P0 | pending | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | pending | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+
+[0m
+**REFLECT**：更新 QUEUE 与 STATE（日志维持 20 行，淘汰最旧一条）。
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 24
+-last_task: T25
++iteration: 25
++last_task: T26
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 6 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T06 | done；webfetch 3 页（2 arXiv + 1 GitHub raw，均一次成功）；产出 T06-token-efficient-ai-testing.md（61 行） |
+ | 2026-07-21 | 7 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T07 | done；webfetch 3 页（2 Playwright docs + 1 Google Testing Blog，均一次成功）；产出 T07-flaky-test-governance.md |
+ | 2026-07-21 | 8 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T08 | done；webfetch 3 页（2 Playwright docs + 1 GitHub raw，均一次成功）；产出 T08-auto-test-generation.md（63 行） |
+ | 2026-07-21 | 9 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T09 | done；webfetch 3 页（repo 主页 + test 目录 + test/AGENTS.md raw，均一次成功）；产出 T09-opencode-testing-design.md |
+ | 2026-07-21 | 10 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T10 | done；webfetch 3 页（browser-use README + agent/service.py raw + OpenClaw README，均一次成功）；产出 T10-agent-observe-decide-act-loop.md（72 行） |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -53,4 +53,5 @@
+ | 2026-07-21 | 21 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T22 | done；webfetch 3 页（ZAP AF 官方文档 + DDG 检索 + playwright-zap-dast raw README，均一次成功）；产出 T22-e2e-security-testing-zap.md |
+ | 2026-07-21 | 22 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T23 | done；webfetch 3 页（DDG 被反爬拦截，改直采 MapLibre test/README raw + Excalidraw tests 目录页，均成功）；产出 T23-wasm-canvas-webgl-e2e.md |
+ | 2026-07-21 | 23 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T24 | done；webfetch 3 页（Fowler 微前端长文 + MF 2.0 intro + manifest-snapshot 文档，均一次成功）；产出 T24-micro-frontend-e2e-orchestration.md（约 80 行）；队列已清空待再生成 |
+ | 2026-07-21 | 24 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T25 | done；webfetch 3 页（react.dev Suspense + renderToReadableStream + Next.js loading 文档，均一次成功）；产出 T25-streaming-ssr-rsc-e2e.md；新队列首任务 |
++| 2026-07-21 | 25 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T26 | done；webfetch 3 页（Chrome 博客 + W3C 规范 + Selenium 文档，均一次成功）；产出 T26-webdriver-bidi-protocol.md（81 行） |
+
+[0m
+迭代 25 完成（T26，done）。
+
+- **产出**：`knowledge/T26-webdriver-bidi-protocol.md`（81 行），INDEX.md 已追加索引
+- **要点**：BiDi = WebSocket 双向 + 10 模块（session/browsingContext/network/script/log/input/emulation/storage/browser/webExtension）；事件订阅替代轮询断言、`addIntercept` 实现跨浏览器 CDP-free 拦截、userContext 协议级隔离；附事件驱动步骤与网络拦截两段骨架
+- **文档**：QUEUE T26→done；STATE iteration 25、state PLAN、日志追加并维持 20 行
+- **消耗**：webfetch 3 页，均一次成功
+
+下一个 pending：T27（P0，Playwright 组件测试 vs 全链路 e2e 分工）。

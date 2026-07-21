@@ -1,0 +1,148 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -22,9 +22,9 @@
+ | T29 | P1 | done | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | done | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | done | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | done | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+-| T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
++| T33 | P2 | in_progress | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+ | T34 | P2 | pending | AI 原生功能 e2e 测试：LLM 输出不确定性断言（semantic similarity/关键词锚定）、RAG 检索排序回归、prompt 回归与 golden-answer 基线 | knowledge/T34-ai-native-features-e2e.md |
+ | T35 | P2 | pending | 国际化/本地化自动化 e2e：多 locale 矩阵测试、RTL 布局视觉校验、pseudo-localization 截断检测、ICU MessageFormat 参数覆盖、日期/货币/数字格式断言 | knowledge/T35-i18n-l10n-automated-e2e.md |
+ | T36 | P2 | pending | CDP/BiDi 深度网络模拟：可编程网络 profile（5G/3G/离线）、Service Worker 拦截策略、offline-first 渐进式回退链路验证、Edge Computing fallback 场景 | knowledge/T36-cdp-bidi-network-emulation.md |
+ 
+
+[0m
+[0m% [0mWebFetch https://playwright.dev/docs/auth
+[0m% [0mWebFetch https://chromedevtools.github.io/devtools-protocol/tot/WebAuthn/
+[0m% [0mWebFetch https://duckduckgo.com/html/?q=playwright+oauth2+oidc+login+flow+e2e+test+automation
+[0m→ [0mRead knowledge/INDEX.md
+[0m
+[0m← [0mWrite knowledge/T33-advanced-auth-flows-e2e.md
+Wrote file successfully.
+[0m
+[0m$ [0mwc -l knowledge/T33-advanced-auth-flows-e2e.md
+94 knowledge/T33-advanced-auth-flows-e2e.md
+[0m
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -33,4 +33,5 @@
+ | T29 | 无障碍优先 e2e：AxeBuilder 步骤级 include 扫描、WCAG tag/impact 分级门禁、违规指纹快照基线、axe 规则反哺定位鲁棒性 | 2026-07-21 | T29-accessibility-first-e2e.md |
+ | T30 | 实时协作 e2e：多 context 角色编排、routeWebSocket 中间人注入/延迟/丢弃、CRDT stateVector 收敛断言、双视角步骤断言 | 2026-07-21 | T30-collaborative-realtime-e2e.md |
+ | T31 | 混沌 e2e：Toxiproxy toxics 确定性注入+步骤锚定、稳态=流程完成度、/reset 清理纪律、GoReplay 生产流量镜像回放 | 2026-07-21 | T31-chaos-resilient-e2e.md |
+ | T32 | GraphQL e2e：operationName 分派 mock、MockedProvider 四态矩阵+缓存同构、APQ 哈希握手断言、routeWebSocket 订阅生命周期 | 2026-07-21 | T32-graphql-e2e-deep-dive.md |
++| T33 | 高级认证 e2e：登录一次+storageState 复用三档（UI/API注入/Mock IdP）、passkey 虚拟认证器播种与失败旋钮、TOTP 确定性 MFA、跨域 SSO 会话编织 | 2026-07-21 | T33-advanced-auth-flows-e2e.md |
+
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -22,9 +22,9 @@
+ | T29 | P1 | done | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | done | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | done | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | done | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+-| T33 | P2 | in_progress | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
++| T33 | P2 | done | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+ | T34 | P2 | pending | AI 原生功能 e2e 测试：LLM 输出不确定性断言（semantic similarity/关键词锚定）、RAG 检索排序回归、prompt 回归与 golden-answer 基线 | knowledge/T34-ai-native-features-e2e.md |
+ | T35 | P2 | pending | 国际化/本地化自动化 e2e：多 locale 矩阵测试、RTL 布局视觉校验、pseudo-localization 截断检测、ICU MessageFormat 参数覆盖、日期/货币/数字格式断言 | knowledge/T35-i18n-l10n-automated-e2e.md |
+ | T36 | P2 | pending | CDP/BiDi 深度网络模拟：可编程网络 profile（5G/3G/离线）、Service Worker 拦截策略、offline-first 渐进式回退链路验证、Edge Computing fallback 场景 | knowledge/T36-cdp-bidi-network-emulation.md |
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 31
+-last_task: T32
++iteration: 32
++last_task: T33
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 12 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T12 | done；webfetch 3 页（Playwright snapshots 文档 + lost-pixel README + Applitools Visual AI 博客，均一次成功）；产出 T12-visual-regression-ai-image-diff.md |
+ | 2026-07-21 | 13 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T13 | done；webfetch 3 页（Maestro 索引 + Appium intro + how-maestro-works，1 次 404 改 URL 重试成功）；产出 T13-mobile-desktop-e2e-unified-abstraction.md（76 行） |
+ | 2026-07-21 | 14 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T14 | done；webfetch 2 页成功（Playwright fixtures + parallel，另 2 次 404 弃用第三方博客）；产出 T14-test-data-management-isolation.md |
+ | 2026-07-21 | 15 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T15 | done；webfetch 3 页（Stagehand README/docs intro + Shortest README，均一次成功）；产出 T15-agentic-ai-e2e-testing.md（约 100 行） |
+ | 2026-07-21 | 16 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T16 | done；webfetch 3 页（Playwright CLI 文档 + arXiv 1810.05286 + Nx affected，均一次成功）；产出 T16-test-impact-analysis-selection.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -54,4 +54,5 @@
+ | 2026-07-21 | 28 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T29 | done；webfetch 3 次（Playwright a11y 文档 + axe-core 规则目录成功，axe-core-npm raw 失败 1 次但 API 已被文档覆盖）；产出 T29-accessibility-first-e2e.md（约 80 行） |
+ | 2026-07-21 | 29 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T30 | done；webfetch 3 页（Playwright mock 文档 routeWebSocket + Yjs document-updates + Playwright 多 context 隔离，均一次成功）；产出 T30-collaborative-realtime-e2e.md（约 85 行） |
+ | 2026-07-21 | 30 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T31 | done；webfetch 5 次（raw×2 transport error 改 GitHub 页面成功：Toxiproxy+GoReplay；principlesofchaos 一次成功）；产出 T31-chaos-resilient-e2e.md（约 95 行） |
+ | 2026-07-21 | 31 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T32 | done；webfetch 3 页（Playwright mock 文档 + Apollo Client Testing + Apollo APQ，均一次成功）；产出 T32-graphql-e2e-deep-dive.md（约 115 行） |
++| 2026-07-21 | 32 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T33 | done；webfetch 3 页（Playwright auth 文档含原生 passkey API + CDP WebAuthn 域 + DDG 检索，均一次成功）；产出 T33-advanced-auth-flows-e2e.md（94 行） |
+
+[0m
+[0m$ [0mgrep -c '^| 2026' STATE.md
+21
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 13 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T13 | done；webfetch 3 页（Maestro 索引 + Appium intro + how-maestro-works，1 次 404 改 URL 重试成功）；产出 T13-mobile-desktop-e2e-unified-abstraction.md（76 行） |
+ | 2026-07-21 | 14 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T14 | done；webfetch 2 页成功（Playwright fixtures + parallel，另 2 次 404 弃用第三方博客）；产出 T14-test-data-management-isolation.md |
+ | 2026-07-21 | 15 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T15 | done；webfetch 3 页（Stagehand README/docs intro + Shortest README，均一次成功）；产出 T15-agentic-ai-e2e-testing.md（约 100 行） |
+ | 2026-07-21 | 16 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T16 | done；webfetch 3 页（Playwright CLI 文档 + arXiv 1810.05286 + Nx affected，均一次成功）；产出 T16-test-impact-analysis-selection.md |
+ | 2026-07-21 | 17 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T17 | done；webfetch 3 页（Playwright mock 文档 + MSW quick-start + Pact intro，均一次成功）；产出 T17-api-mocking-contract-testing.md（66 行） |
+
+[0m
+[0m$ [0mgrep -c '^| 2026' STATE.md
+20
+[0m
+迭代完成（按 STATE.md 记账为第 32 次；队列内当前最高位 pending 为 T33）。
+
+- **PLAN**：T33（P2，高级认证流程 e2e）→ in_progress
+- **RESEARCH**：webfetch 3 页，均一次成功 —— Playwright auth 官方文档（含原生 passkey `context.credentials` API）、CDP WebAuthn 域（虚拟认证器+失败旋钮）、DDG 生态检索（OAuth/MFA 模式佐证）
+- **RECORD**：`knowledge/T33-advanced-auth-flows-e2e.md`（94 行 ≤120），INDEX.md 追加 1 行
+- **REFLECT**：QUEUE.md T33 置 done 并填产出路径；STATE.md 当前状态更新为 PLAN/iter 32/last_task T33，转换日志追加 1 行并裁剪至 20 行
+
+核心沉淀：认证三档（UI 登录一次存 storageState / API 取 token 注入 / Mock IdP）+ passkey 虚拟认证器播种与 UV/UP/签名失败旋钮 + TOTP 确定性 MFA + 跨域 SSO 会话编织。

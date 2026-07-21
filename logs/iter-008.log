@@ -1,0 +1,123 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -18,9 +18,9 @@
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+ | T26 | P0 | done | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+ | T27 | P0 | done | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | done | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+-| T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
++| T29 | P1 | in_progress | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | pending | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+ | T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+
+[0m
+[0m% [0mWebFetch https://playwright.dev/docs/accessibility-testing
+[0m✗ [0mWebFetch https://raw.githubusercontent.com/dequelabs/axe-core-npm/develop/packages/playwright/README.md failed
+[91m[1mError: [0mTransport error (GET https://raw.githubusercontent.com/dequelabs/axe-core-npm/develop/packages/playwright/README.md)
+[0m% [0mWebFetch https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md
+[0m→ [0mRead knowledge/INDEX.md
+[0m
+[0m← [0mWrite knowledge/T29-accessibility-first-e2e.md
+Wrote file successfully.
+[0m
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -29,4 +29,5 @@
+ | T25 | 流式 SSR/RSC e2e：Suspense 三段式断言、300ms reveal 批窗不究次序、流内状态信号、route 延迟造乱序 | 2026-07-21 | T25-streaming-ssr-rsc-e2e.md |
+ | T26 | WebDriver BiDi 新范式：WS 双向协议+事件订阅替代轮询断言、addIntercept CDP-free 拦截、userContext 协议级隔离 | 2026-07-21 | T26-webdriver-bidi-protocol.md |
+ | T27 | Playwright CT：mount/Node↔browser 序列化边界/story 包装/hooksConfig 注入/router+MSW、CT vs e2e 决策矩阵 | 2026-07-21 | T27-playwright-component-testing.md |
+ | T28 | LLM 测试数据生成：3 模式(persona/taxonomy/evolution)+4 级过滤(去重/跨家族 judge/塌缩门/抽检)+真实分布校准 | 2026-07-21 | T28-llm-test-data-generation.md |
++| T29 | 无障碍优先 e2e：AxeBuilder 步骤级 include 扫描、WCAG tag/impact 分级门禁、违规指纹快照基线、axe 规则反哺定位鲁棒性 | 2026-07-21 | T29-accessibility-first-e2e.md |
+
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -18,9 +18,9 @@
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+ | T26 | P0 | done | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+ | T27 | P0 | done | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | done | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+-| T29 | P1 | in_progress | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
++| T29 | P1 | done | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | pending | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+ | T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 27
+-last_task: T28
++iteration: 28
++last_task: T29
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 8 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T08 | done；webfetch 3 页（2 Playwright docs + 1 GitHub raw，均一次成功）；产出 T08-auto-test-generation.md（63 行） |
+ | 2026-07-21 | 9 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T09 | done；webfetch 3 页（repo 主页 + test 目录 + test/AGENTS.md raw，均一次成功）；产出 T09-opencode-testing-design.md |
+ | 2026-07-21 | 10 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T10 | done；webfetch 3 页（browser-use README + agent/service.py raw + OpenClaw README，均一次成功）；产出 T10-agent-observe-decide-act-loop.md（72 行） |
+ | 2026-07-21 | 11 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T11 | done；webfetch 3 页（WebArena/OSWorld/Mind2Web 三篇 arXiv 摘要，均一次成功）；产出 T11-ui-benchmarks-test-design.md |
+ | 2026-07-21 | 12 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T12 | done；webfetch 3 页（Playwright snapshots 文档 + lost-pixel README + Applitools Visual AI 博客，均一次成功）；产出 T12-visual-regression-ai-image-diff.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -54,4 +54,5 @@
+ | 2026-07-21 | 24 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T25 | done；webfetch 3 页（react.dev Suspense + renderToReadableStream + Next.js loading 文档，均一次成功）；产出 T25-streaming-ssr-rsc-e2e.md；新队列首任务 |
+ | 2026-07-21 | 25 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T26 | done；webfetch 3 页（Chrome 博客 + W3C 规范 + Selenium 文档，均一次成功）；产出 T26-webdriver-bidi-protocol.md（81 行） |
+ | 2026-07-21 | 26 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T27 | done；webfetch 1 页（Playwright CT 官方文档，一次成功）+ 本地 T19 衔接；产出 T27-playwright-component-testing.md（约 75 行） |
+ | 2026-07-21 | 27 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T28 | done；webfetch 3 次（DDG 检索 + futureagi 2026 指南成功，gretel raw 失败 1 次）；产出 T28-llm-test-data-generation.md（约 75 行） |
++| 2026-07-21 | 28 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T29 | done；webfetch 3 次（Playwright a11y 文档 + axe-core 规则目录成功，axe-core-npm raw 失败 1 次但 API 已被文档覆盖）；产出 T29-accessibility-first-e2e.md（约 80 行） |
+
+[0m
+迭代完成。
+
+- **PLAN**：选中 T29（P1，最靠前 pending）。
+- **RESEARCH**：webfetch 3 次（Playwright a11y 文档、axe-core 规则目录成功；axe-core-npm raw 传输失败 1 次，API 已由官方文档覆盖）。
+- **RECORD**：产出 `knowledge/T29-accessibility-first-e2e.md`（约 80 行），INDEX.md 已追加索引。
+- **REFLECT**：QUEUE.md T29 → done；STATE.md 当前状态 → PLAN/iteration 28/last_task T29，转换日志追加 1 行并裁剪最旧行保持 20 行。
+
+一点修正：你称本次为"第 8 次迭代"，但 STATE.md 记录的上次迭代为 27（T28），本次按权威状态记为 **28**。核心沉淀：AxeBuilder 步骤级 `include` 扫描 + WCAG tag/impact 分级门禁 + 违规指纹快照基线，a11y 规则与 `getByRole` 定位同源反哺鲁棒性。

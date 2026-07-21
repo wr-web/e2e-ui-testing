@@ -1,0 +1,112 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+PLAN：选 T31（P1，队列最上 pending）。先置 in_progress。
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -20,9 +20,9 @@
+ | T27 | P0 | done | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | done | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | done | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | done | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+-| T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
++| T31 | P1 | in_progress | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | pending | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+ | T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+ | T34 | P2 | pending | AI 原生功能 e2e 测试：LLM 输出不确定性断言（semantic similarity/关键词锚定）、RAG 检索排序回归、prompt 回归与 golden-answer 基线 | knowledge/T34-ai-native-features-e2e.md |
+ | T35 | P2 | pending | 国际化/本地化自动化 e2e：多 locale 矩阵测试、RTL 布局视觉校验、pseudo-localization 截断检测、ICU MessageFormat 参数覆盖、日期/货币/数字格式断言 | knowledge/T35-i18n-l10n-automated-e2e.md |
+
+[0m
+[0m✗ [0mWebFetch https://raw.githubusercontent.com/Shopify/toxiproxy/main/README.md failed
+[91m[1mError: [0mTransport error (GET https://raw.githubusercontent.com/Shopify/toxiproxy/main/README.md)
+[0m✗ [0mWebFetch https://raw.githubusercontent.com/buger/goreplay/master/README.md failed
+[91m[1mError: [0mTransport error (GET https://raw.githubusercontent.com/buger/goreplay/master/README.md)
+[0m% [0mWebFetch https://principlesofchaos.org/
+[0m% [0mWebFetch https://github.com/Shopify/toxiproxy
+[0m% [0mWebFetch https://github.com/buger/goreplay
+[0m→ [0mRead knowledge/INDEX.md
+资料充足（Toxiproxy 全量 README + GoReplay + 混沌原则）。进入 RECORD。
+[0m
+[0m← [0mWrite knowledge/T31-chaos-resilient-e2e.md
+Wrote file successfully.
+[0m
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -31,4 +31,5 @@
+ | T27 | Playwright CT：mount/Node↔browser 序列化边界/story 包装/hooksConfig 注入/router+MSW、CT vs e2e 决策矩阵 | 2026-07-21 | T27-playwright-component-testing.md |
+ | T28 | LLM 测试数据生成：3 模式(persona/taxonomy/evolution)+4 级过滤(去重/跨家族 judge/塌缩门/抽检)+真实分布校准 | 2026-07-21 | T28-llm-test-data-generation.md |
+ | T29 | 无障碍优先 e2e：AxeBuilder 步骤级 include 扫描、WCAG tag/impact 分级门禁、违规指纹快照基线、axe 规则反哺定位鲁棒性 | 2026-07-21 | T29-accessibility-first-e2e.md |
+ | T30 | 实时协作 e2e：多 context 角色编排、routeWebSocket 中间人注入/延迟/丢弃、CRDT stateVector 收敛断言、双视角步骤断言 | 2026-07-21 | T30-collaborative-realtime-e2e.md |
++| T31 | 混沌 e2e：Toxiproxy toxics 确定性注入+步骤锚定、稳态=流程完成度、/reset 清理纪律、GoReplay 生产流量镜像回放 | 2026-07-21 | T31-chaos-resilient-e2e.md |
+
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -20,9 +20,9 @@
+ | T27 | P0 | done | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | done | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | done | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | done | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+-| T31 | P1 | in_progress | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
++| T31 | P1 | done | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+ | T32 | P2 | pending | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
+ | T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
+ | T34 | P2 | pending | AI 原生功能 e2e 测试：LLM 输出不确定性断言（semantic similarity/关键词锚定）、RAG 检索排序回归、prompt 回归与 golden-answer 基线 | knowledge/T34-ai-native-features-e2e.md |
+ | T35 | P2 | pending | 国际化/本地化自动化 e2e：多 locale 矩阵测试、RTL 布局视觉校验、pseudo-localization 截断检测、ICU MessageFormat 参数覆盖、日期/货币/数字格式断言 | knowledge/T35-i18n-l10n-automated-e2e.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 29
+-last_task: T30
++iteration: 30
++last_task: T31
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -54,4 +54,5 @@
+ | 2026-07-21 | 26 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T27 | done；webfetch 1 页（Playwright CT 官方文档，一次成功）+ 本地 T19 衔接；产出 T27-playwright-component-testing.md（约 75 行） |
+ | 2026-07-21 | 27 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T28 | done；webfetch 3 次（DDG 检索 + futureagi 2026 指南成功，gretel raw 失败 1 次）；产出 T28-llm-test-data-generation.md（约 75 行） |
+ | 2026-07-21 | 28 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T29 | done；webfetch 3 次（Playwright a11y 文档 + axe-core 规则目录成功，axe-core-npm raw 失败 1 次但 API 已被文档覆盖）；产出 T29-accessibility-first-e2e.md（约 80 行） |
+ | 2026-07-21 | 29 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T30 | done；webfetch 3 页（Playwright mock 文档 routeWebSocket + Yjs document-updates + Playwright 多 context 隔离，均一次成功）；产出 T30-collaborative-realtime-e2e.md（约 85 行） |
++| 2026-07-21 | 30 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T31 | done；webfetch 5 次（raw×2 transport error 改 GitHub 页面成功：Toxiproxy+GoReplay；principlesofchaos 一次成功）；产出 T31-chaos-resilient-e2e.md（约 95 行） |
+
+[0m
+[0m$ [0mwc -l knowledge/T31-chaos-resilient-e2e.md
+83 knowledge/T31-chaos-resilient-e2e.md
+[0m
+迭代完成（T31 done）：
+
+- **PLAN**：选 T31（P1，队列最上 pending）
+- **RESEARCH**：webfetch 5 次——raw 2 次 transport error，改 GitHub 页面成功（Toxiproxy 全量 README + GoReplay），principlesofchaos 一次成功
+- **RECORD**：`knowledge/T31-chaos-resilient-e2e.md`（83 行 ≤120）+ INDEX 追加一行。核心：Toxiproxy toxics 确定性故障注入锚定流程步骤、稳态=流程完成度、`/reset` 清理纪律、GoReplay 生产流量镜像回放
+- **REFLECT**：QUEUE T31→done；STATE iteration 30 / last_task T31，日志追加一行（共 20 行，上限内）

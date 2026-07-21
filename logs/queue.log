@@ -1,0 +1,100 @@
+[0m
+> build · deepseek-v4-pro
+[0m
+[0m→ [0mRead QUEUE.md
+[0m→ [0mRead knowledge/INDEX.md
+[0m
+[0m← [0mWrite QUEUE.md
+Wrote file successfully.
+[0m
+All 14 tasks are `done`. I'll compress the done rows into a summary line, then append 10 new tasks at T15–T24, all avoiding the 14 topics already covered.
+已完成。变更摘要：
+
+- **压缩归档**：T01–T14 14 行 done 压缩为 1 行汇总（引用 INDEX.md 即可查阅）
+- **新任务 10 个**：T15–T24，覆盖 P0（agentic AI 自主测试、影响分析、API mocking）、P1（性能剖析、分层 ROI、可观测性）、P2（反检测对抗、安全测试、Canvas/WebGL、微前端编排）
+
+未修改其他任何文件。
+[0m
+> build · deepseek-v4-pro
+[0m
+[0m→ [0mRead QUEUE.md
+[0m→ [0mRead knowledge/INDEX.md
+[0m→ [0mRead STATE.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -13,17 +13,19 @@
+ ## 任务表
+ 
+ | ID | 优先级 | 状态 | 研究主题 | 产出文件 |
+ |----|--------|------|----------|----------|
+-| —— | —— | 已归档 | T01~T14 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→测试数据隔离，共 14 篇） | —— |
+-| T15 | P0 | done | Agentic AI 自主 e2e 测试：Stagehand/Shortest/Browserbase 等 agent 范式（DOM 语义理解 + 自适应断言 + 自主探索），对比传统 scripted 测试 | knowledge/T15-agentic-ai-e2e-testing.md |
+-| T16 | P0 | done | e2e 测试影响分析与智能选择：基于代码变更/依赖图的 test impact analysis，缩减 CI 执行集、加速反馈回路 | knowledge/T16-test-impact-analysis-selection.md |
+-| T17 | P0 | done | API mocking 分层契约：Playwright route interception + MSW + Pact 契约测试组合，稳定 UI 测试对不稳定后端的隔离策略 | knowledge/T17-api-mocking-contract-testing.md |
+-| T18 | P1 | done | e2e suite 性能剖析与并行/分片进阶：瓶颈 profiling（网络等待/渲染/序列化）、weight-based sharding、fully parallel 落地 | knowledge/T18-e2e-performance-parallel-sharding.md |
+-| T19 | P1 | done | 测试分层 ROI 重定义：组件交互测试（Storybook interaction + Chromatic visual）vs 全链路 e2e 的边界划分与投入产出比（2024-2026 新格局） | knowledge/T19-testing-trophy-revisited-component-vs-e2e.md |
+-| T20 | P1 | done | e2e 可观测性：OpenTelemetry traces 关联测试执行步与后端调用链，快速定位 UI 流程失败的底层根因 | knowledge/T20-e2e-observability-otel-traces.md |
+-| T21 | P2 | done | 反自动化检测对抗：浏览器指纹隐身/stealth 策略（puppeteer-extra-stealth、undetected-chromedriver 演进），让 e2e 通过生产环境 Bot 防御 | knowledge/T21-anti-bot-detection-stealth.md |
+-| T22 | P2 | done | e2e 安全测试集成：OWASP ZAP + Playwright 自动化安全扫描（XSS/CSRF/CSP/敏感数据泄露）、DAST 嵌入 CI 流水线 | knowledge/T22-e2e-security-testing-zap.md |
+-| T23 | P2 | done | WebAssembly/Canvas/WebGL 非传统 DOM 界面的 e2e 策略：地图/图表/游戏/编辑器等重交互界面的断言与操作方式 | knowledge/T23-wasm-canvas-webgl-e2e.md |
+-| T24 | P2 | done | 微前端 Module Federation 下的跨团队 e2e 编排：契约测试、独立部署的集成验证、共享 fixture 与端到端串联 | knowledge/T24-micro-frontend-e2e-orchestration.md |
++| —— | —— | 已归档 | T01~T24 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→微前端编排，共 24 篇） | —— |
++| T25 | P0 | pending | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
++| T26 | P0 | pending | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
++| T27 | P0 | pending | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
++| T28 | P1 | pending | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
++| T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
++| T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
++| T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
++| T32 | P2 | pending | GraphQL e2e 深度：schema 驱动测试生成、persisted queries 验证、subscription 生命周期、operation 级 mock vs 全链路抉择 | knowledge/T32-graphql-e2e-deep-dive.md |
++| T33 | P2 | pending | 高级认证流程 e2e：OAuth2/OIDC code flow 自动化、WebAuthn/Passkeys 模拟、MFA 环节 interceptor、跨域 SSO session 编织 | knowledge/T33-advanced-auth-flows-e2e.md |
++| T34 | P2 | pending | AI 原生功能 e2e 测试：LLM 输出不确定性断言（semantic similarity/关键词锚定）、RAG 检索排序回归、prompt 回归与 golden-answer 基线 | knowledge/T34-ai-native-features-e2e.md |
++| T35 | P2 | pending | 国际化/本地化自动化 e2e：多 locale 矩阵测试、RTL 布局视觉校验、pseudo-localization 截断检测、ICU MessageFormat 参数覆盖、日期/货币/数字格式断言 | knowledge/T35-i18n-l10n-automated-e2e.md |
++| T36 | P2 | pending | CDP/BiDi 深度网络模拟：可编程网络 profile（5G/3G/离线）、Service Worker 拦截策略、offline-first 渐进式回退链路验证、Edge Computing fallback 场景 | knowledge/T36-cdp-bidi-network-emulation.md |
+ 
+ (End of file - total 33 lines)
+
+[0m
+Now I'll update QUEUE.md: compress T15-T24 done rows into one archive line (matching the T01-T14 pattern), and append 12 new tasks (T25-T36) that don't overlap with any topic in INDEX.md.
+[0m→ [0mRead QUEUE.md
+Done. Changes to `QUEUE.md`:
+
+- **归档压缩**：T15~T24 的 10 行 done 记录合并为一行归档（与 T01~T14 风格一致）
+- **新增 12 个 pending 任务**（T25~T36），与 INDEX.md 中 24 篇主题均无重复：
+  - **P0 (3)**：Streaming SSR/RSC e2e、WebDriver BiDi 协议、Playwright CT 组件测试
+  - **P1 (4)**：LLM 测试数据生成、无障碍优先 e2e、实时协作 CRDT e2e、混沌工程
+  - **P2 (5)**：GraphQL e2e、高级认证流程、AI 原生功能测试、i18n/l10n、CDP 网络模拟
+[0m
+> build · deepseek-v4-pro
+[0m
+[0m→ [0mRead QUEUE.md
+[0m→ [0mRead knowledge/INDEX.md
+[0m✗ [0mEdit QUEUE.md failed
+[91m[1mError: [0mCould not find oldString in the file. It must match exactly, including whitespace, indentation, and line endings.
+Now I'll update QUEUE.md: compress T25~T36 into the archive summary, then add 10 new pending tasks (T37~T46) that avoid all topics already covered in INDEX.md.
+[0m→ [0mRead QUEUE.md[90m [offset=13][0m
+[0m
+[0m← [0mWrite QUEUE.md
+Wrote file successfully.
+[0m
+已完成。QUEUE.md 更新如下：
+
+- **归档压缩**：T25~T36 已并入归档汇总行，现为 `T01~T36 全部 done`（Playwright 最佳实践→CDP/BiDi 网络模拟，共 36 篇）
+- **新增 10 个 pending 任务**（T37~T46），均不与 INDEX.md 中已学主题重复：
+
+| ID | 优先级 | 主题 |
+|----|--------|------|
+| T37 | P0 | View Transitions API e2e |
+| T38 | P0 | PWA/offline-first e2e 全生命周期 |
+| T39 | P0 | 现代 HTML 声明式 API（Popover/Dialog/Invoker）e2e |
+| T40 | P1 | Core Web Vitals / INP 性能 e2e 监控 |
+| T41 | P1 | 错误边界与崩溃恢复 e2e |
+| T42 | P1 | replay.io 时间旅行调试 + e2e 流水线 |
+| T43 | P1 | OpenAPI/Schema 契约驱动 e2e 生成管线 |
+| T44 | P2 | 去中心化/本地优先应用 e2e |
+| T45 | P2 | 现代浏览器能力 API 权限 e2e |
+| T46 | P2 | 绿色计算与碳感知测试套件优化 |

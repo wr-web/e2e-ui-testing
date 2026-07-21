@@ -1,0 +1,145 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -16,9 +16,9 @@
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T24 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→微前端编排，共 24 篇） | —— |
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+ | T26 | P0 | done | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+-| T27 | P0 | pending | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
++| T27 | P0 | in_progress | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | pending | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+
+[0m
+[0m→ [0mRead knowledge/INDEX.md
+PLAN：选 T27（P0，首个 pending）。标记 `in_progress` 并读 INDEX。
+RESEARCH：抓取 Playwright CT 官方文档。
+[0m% [0mWebFetch https://playwright.dev/docs/test-components
+已获取 CT 主文档。读 T19 笔记（分层边界已学过）避免重复并衔接。
+[0m→ [0mRead knowledge/T19-testing-trophy-revisited-component-vs-e2e.md
+[0m
+[0m← [0mWrite knowledge/T27-playwright-component-testing.md
+Wrote file successfully.
+[0m
+RESEARCH 完成（webfetch 1 页 + 本地 T19 衔接）。RECORD：写笔记。
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -27,4 +27,5 @@
+ | T23 | 画布类 e2e：断言语义状态优先像素、相对坐标事件流+shortcut、就绪信号、确定性渲染 render tests | 2026-07-21 | T23-wasm-canvas-webgl-e2e.md |
+ | T24 | 微前端 e2e 编排：render/unmount 契约+mf-manifest 静态校验、挂载等待、黄金旅程三档环境、共享 fixture custodian | 2026-07-21 | T24-micro-frontend-e2e-orchestration.md |
+ | T25 | 流式 SSR/RSC e2e：Suspense 三段式断言、300ms reveal 批窗不究次序、流内状态信号、route 延迟造乱序 | 2026-07-21 | T25-streaming-ssr-rsc-e2e.md |
+ | T26 | WebDriver BiDi 新范式：WS 双向协议+事件订阅替代轮询断言、addIntercept CDP-free 拦截、userContext 协议级隔离 | 2026-07-21 | T26-webdriver-bidi-protocol.md |
++| T27 | Playwright CT：mount/Node↔browser 序列化边界/story 包装/hooksConfig 注入/router+MSW、CT vs e2e 决策矩阵 | 2026-07-21 | T27-playwright-component-testing.md |
+
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -16,9 +16,9 @@
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T24 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→微前端编排，共 24 篇） | —— |
+ | T25 | P0 | done | Streaming SSR/RSC/Suspense 边界 e2e：React 19 流式 SSR 的分块加载断言、Suspense fallback 就绪信号、Server Action replay、out-of-order streaming 验证 | knowledge/T25-streaming-ssr-rsc-e2e.md |
+ | T26 | P0 | done | WebDriver BiDi 协议 e2e 新范式：W3C 标准双向通信替代 legacy HTTP，实时事件订阅（log/network/script）、CDP-free 拦截、跨浏览器统一 low-level 控制 | knowledge/T26-webdriver-bidi-protocol.md |
+-| T27 | P0 | in_progress | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
++| T27 | P0 | done | Playwright 组件测试（CT） vs 全链路 e2e 分工：React/Vue/Svelte/Solid 框架适配器、mount hook 组件级 fixture、Vite integration、组件边界与集成边界决策矩阵 | knowledge/T27-playwright-component-testing.md |
+ | T28 | P1 | pending | LLM 驱动的测试数据自动生成：合成真实感场景数据集（PII-safe）、边缘案例推理挖掘、参照完整性维护、schema-aware data fabric | knowledge/T28-llm-test-data-generation.md |
+ | T29 | P1 | pending | 无障碍优先 e2e 流水线：axe-core 作为一等断言嵌入每条测试、WCAG 2.2 自动化合规门禁、a11y 回归拦截、语义化 HTML 可达性验证 | knowledge/T29-accessibility-first-e2e.md |
+ | T30 | P1 | pending | 实时协作应用 e2e（CRDT/WebSocket）：多 context/tab 并发编排、WebSocket/SSE 消息截获与注入、CRDT 最终一致性断言、协作编辑冲突覆盖 | knowledge/T30-collaborative-realtime-e2e.md |
+ | T31 | P1 | pending | e2e 测试混沌工程：网络延迟/丢包注入（latency fault injection）、服务降级验证、断路器模式覆盖、生产流量镜像回放 | knowledge/T31-chaos-resilient-e2e.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 25
+-last_task: T26
++iteration: 26
++last_task: T27
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,9 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 7 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T07 | done；webfetch 3 页（2 Playwright docs + 1 Google Testing Blog，均一次成功）；产出 T07-flaky-test-governance.md |
++| 2026-07-21 | 26 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T27 | done；webfetch 1 页（Playwright CT 官方文档，一次成功）+ 本地 T19 衔接；产出 T27-playwright-component-testing.md（约 75 行） |
+ | 2026-07-21 | 8 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T08 | done；webfetch 3 页（2 Playwright docs + 1 GitHub raw，均一次成功）；产出 T08-auto-test-generation.md（63 行） |
+ | 2026-07-21 | 9 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T09 | done；webfetch 3 页（repo 主页 + test 目录 + test/AGENTS.md raw，均一次成功）；产出 T09-opencode-testing-design.md |
+ | 2026-07-21 | 10 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T10 | done；webfetch 3 页（browser-use README + agent/service.py raw + OpenClaw README，均一次成功）；产出 T10-agent-observe-decide-act-loop.md（72 行） |
+ | 2026-07-21 | 11 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T11 | done；webfetch 3 页（WebArena/OSWorld/Mind2Web 三篇 arXiv 摘要，均一次成功）；产出 T11-ui-benchmarks-test-design.md |
+
+[0m
+REFLECT：更新 STATE（日志保持 ≤20 行，移除最旧的 iter-7 行）。
+[0m→ [0mRead STATE.md[90m [offset=34][0m
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 26 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T27 | done；webfetch 1 页（Playwright CT 官方文档，一次成功）+ 本地 T19 衔接；产出 T27-playwright-component-testing.md（约 75 行） |
+ | 2026-07-21 | 8 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T08 | done；webfetch 3 页（2 Playwright docs + 1 GitHub raw，均一次成功）；产出 T08-auto-test-generation.md（63 行） |
+ | 2026-07-21 | 9 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T09 | done；webfetch 3 页（repo 主页 + test 目录 + test/AGENTS.md raw，均一次成功）；产出 T09-opencode-testing-design.md |
+ | 2026-07-21 | 10 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T10 | done；webfetch 3 页（browser-use README + agent/service.py raw + OpenClaw README，均一次成功）；产出 T10-agent-observe-decide-act-loop.md（72 行） |
+ | 2026-07-21 | 11 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T11 | done；webfetch 3 页（WebArena/OSWorld/Mind2Web 三篇 arXiv 摘要，均一次成功）；产出 T11-ui-benchmarks-test-design.md |
+
+[0m
+修正日志顺序：移除误置顶部的行，追加到末尾。
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -53,4 +53,5 @@
+ | 2026-07-21 | 22 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T23 | done；webfetch 3 页（DDG 被反爬拦截，改直采 MapLibre test/README raw + Excalidraw tests 目录页，均成功）；产出 T23-wasm-canvas-webgl-e2e.md |
+ | 2026-07-21 | 23 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T24 | done；webfetch 3 页（Fowler 微前端长文 + MF 2.0 intro + manifest-snapshot 文档，均一次成功）；产出 T24-micro-frontend-e2e-orchestration.md（约 80 行）；队列已清空待再生成 |
+ | 2026-07-21 | 24 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T25 | done；webfetch 3 页（react.dev Suspense + renderToReadableStream + Next.js loading 文档，均一次成功）；产出 T25-streaming-ssr-rsc-e2e.md；新队列首任务 |
+ | 2026-07-21 | 25 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T26 | done；webfetch 3 页（Chrome 博客 + W3C 规范 + Selenium 文档，均一次成功）；产出 T26-webdriver-bidi-protocol.md（81 行） |
++| 2026-07-21 | 26 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T27 | done；webfetch 1 页（Playwright CT 官方文档，一次成功）+ 本地 T19 衔接；产出 T27-playwright-component-testing.md（约 75 行） |
+
+[0m
+迭代完成（iteration 26，T27 done）：
+
+- **产出**：`knowledge/T27-playwright-component-testing.md`（约 75 行）——CT 运行机制（Vite 打包+facade 页）、Node↔browser 序列化边界与 story 包装对策、hooksConfig/beforeMount 注入、router fixture 复用 MSW、unmount/update、context 复用与全局态复位、CT vs e2e 决策矩阵
+- **研究消耗**：webfetch 1 页（官方 CT 文档）+ 本地 T19 衔接，远低于 3 页上限
+- **已更新**：INDEX.md 追加 1 行；QUEUE.md T27→done；STATE.md iteration 25→26、日志追加并裁剪至 20 行
+- **下一个任务**：T28（P1，LLM 驱动测试数据生成）

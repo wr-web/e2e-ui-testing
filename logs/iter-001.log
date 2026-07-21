@@ -1,0 +1,127 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+[0m→ [0mRead knowledge/INDEX.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -21,9 +21,9 @@
+ | T18 | P1 | done | e2e suite 性能剖析与并行/分片进阶：瓶颈 profiling（网络等待/渲染/序列化）、weight-based sharding、fully parallel 落地 | knowledge/T18-e2e-performance-parallel-sharding.md |
+ | T19 | P1 | done | 测试分层 ROI 重定义：组件交互测试（Storybook interaction + Chromatic visual）vs 全链路 e2e 的边界划分与投入产出比（2024-2026 新格局） | knowledge/T19-testing-trophy-revisited-component-vs-e2e.md |
+ | T20 | P1 | done | e2e 可观测性：OpenTelemetry traces 关联测试执行步与后端调用链，快速定位 UI 流程失败的底层根因 | knowledge/T20-e2e-observability-otel-traces.md |
+ | T21 | P2 | done | 反自动化检测对抗：浏览器指纹隐身/stealth 策略（puppeteer-extra-stealth、undetected-chromedriver 演进），让 e2e 通过生产环境 Bot 防御 | knowledge/T21-anti-bot-detection-stealth.md |
+-| T22 | P2 | pending | e2e 安全测试集成：OWASP ZAP + Playwright 自动化安全扫描（XSS/CSRF/CSP/敏感数据泄露）、DAST 嵌入 CI 流水线 | knowledge/T22-e2e-security-testing-zap.md |
++| T22 | P2 | in_progress | e2e 安全测试集成：OWASP ZAP + Playwright 自动化安全扫描（XSS/CSRF/CSP/敏感数据泄露）、DAST 嵌入 CI 流水线 | knowledge/T22-e2e-security-testing-zap.md |
+ | T23 | P2 | pending | WebAssembly/Canvas/WebGL 非传统 DOM 界面的 e2e 策略：地图/图表/游戏/编辑器等重交互界面的断言与操作方式 | knowledge/T23-wasm-canvas-webgl-e2e.md |
+ | T24 | P2 | pending | 微前端 Module Federation 下的跨团队 e2e 编排：契约测试、独立部署的集成验证、共享 fixture 与端到端串联 | knowledge/T24-micro-frontend-e2e-orchestration.md |
+ 
+ (End of file - total 33 lines)
+
+[0m
+[0m% [0mWebFetch https://www.zaproxy.org/docs/automate/automation-framework/
+[0m% [0mWebFetch https://html.duckduckgo.com/html/?q=Playwright+OWASP+ZAP+proxy+automated+security+scanning+CI
+[0m% [0mWebFetch https://raw.githubusercontent.com/kston83/playwright-zap-dast/main/README.md
+[0m
+[0m← [0mWrite knowledge/T22-e2e-security-testing-zap.md
+Wrote file successfully.
+[0m
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -22,4 +22,5 @@
+ | T18 | e2e 并行/分片：fullyParallel 测试级并行、--shard+blob 合并报告、workerIndex 隔离、JSON 时长权重装箱 | 2026-07-21 | T18-e2e-performance-parallel-sharding.md |
+ | T19 | 测试分层 ROI：组件交互测试 vs 全链路 e2e 边界 | 2026-07-21 | T19-testing-trophy-revisited-component-vs-e2e.md |
+ | T20 | e2e 可观测性：OTel trace 关联测试步与后端链，traceparent 注入 + span 断言 + retain-on-failure 成本门控 | 2026-07-21 | T20-e2e-observability-otel-traces.md |
+ | T21 | 反自动化对抗四层：stealth evasions→rebrowser CDP 源码 patch，测试旁路优先，bot-blocked 独立归因 | 2026-07-21 | T21-anti-bot-detection-stealth.md |
++| T22 | e2e 安全集成：ZAP 代理被动扫描搭车 e2e 流量、storageState 双用、AF YAML+exitStatus CI 门禁 | 2026-07-21 | T22-e2e-security-testing-zap.md |
+
+[0m
+3 页已取齐。RECORD：
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -21,9 +21,9 @@
+ | T18 | P1 | done | e2e suite 性能剖析与并行/分片进阶：瓶颈 profiling（网络等待/渲染/序列化）、weight-based sharding、fully parallel 落地 | knowledge/T18-e2e-performance-parallel-sharding.md |
+ | T19 | P1 | done | 测试分层 ROI 重定义：组件交互测试（Storybook interaction + Chromatic visual）vs 全链路 e2e 的边界划分与投入产出比（2024-2026 新格局） | knowledge/T19-testing-trophy-revisited-component-vs-e2e.md |
+ | T20 | P1 | done | e2e 可观测性：OpenTelemetry traces 关联测试执行步与后端调用链，快速定位 UI 流程失败的底层根因 | knowledge/T20-e2e-observability-otel-traces.md |
+ | T21 | P2 | done | 反自动化检测对抗：浏览器指纹隐身/stealth 策略（puppeteer-extra-stealth、undetected-chromedriver 演进），让 e2e 通过生产环境 Bot 防御 | knowledge/T21-anti-bot-detection-stealth.md |
+-| T22 | P2 | in_progress | e2e 安全测试集成：OWASP ZAP + Playwright 自动化安全扫描（XSS/CSRF/CSP/敏感数据泄露）、DAST 嵌入 CI 流水线 | knowledge/T22-e2e-security-testing-zap.md |
++| T22 | P2 | done | e2e 安全测试集成：OWASP ZAP + Playwright 自动化安全扫描（XSS/CSRF/CSP/敏感数据泄露）、DAST 嵌入 CI 流水线 | knowledge/T22-e2e-security-testing-zap.md |
+ | T23 | P2 | pending | WebAssembly/Canvas/WebGL 非传统 DOM 界面的 e2e 策略：地图/图表/游戏/编辑器等重交互界面的断言与操作方式 | knowledge/T23-wasm-canvas-webgl-e2e.md |
+ | T24 | P2 | pending | 微前端 Module Federation 下的跨团队 e2e 编排：契约测试、独立部署的集成验证、共享 fixture 与端到端串联 | knowledge/T24-micro-frontend-e2e-orchestration.md |
+ 
+ (End of file - total 33 lines)
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 20
+-last_task: T21
++iteration: 21
++last_task: T22
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+REFLECT：
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 2 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T02 | done；webfetch 3 页（1 次 404 改 URL 重试）；产出 T02-task-flow-orchestration-patterns.md（77 行） |
+ | 2026-07-21 | 3 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T03 | done；webfetch 3 页（1 次 transport error）；产出 T03-model-based-testing-state-machines.md（76 行） |
+ | 2026-07-21 | 4 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T04 | done；webfetch 3 页（1 次 transport error 重试成功）；产出 T04-vision-driven-ui-testing.md（61 行） |
+ | 2026-07-21 | 5 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T05 | done；webfetch 3 页（1 次 404 改 URL、2 次 transport error 后成功）；产出 T05-self-healing-locators.md（56 行） |
+ | 2026-07-21 | 6 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T06 | done；webfetch 3 页（2 arXiv + 1 GitHub raw，均一次成功）；产出 T06-token-efficient-ai-testing.md（61 行） |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -53,4 +53,5 @@
+ | 2026-07-21 | 18 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T18 | done；webfetch 3 页（Playwright sharding + parallel 成功，merge-reports 页 404 但内容已含于 sharding 页）；产出 T18-e2e-performance-parallel-sharding.md |
+ | 2026-07-21 | 19 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T20 | done；webfetch 3 页（DDG 检索 + Tracetest docs + endformdev raw README，均一次成功；修正 T19 状态残留为 done）；产出 T20-e2e-observability-otel-traces.md（76 行） |
+ | 2026-07-21 | 18 | REFLECT→PLAN | T19 | 人工补账：iter-18 进程卡死被终止，T19 笔记已完成（60 行），标记 done |
+ | 2026-07-21 | 20 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T21 | done；webfetch 3 页（stealth 插件 + rebrowser-patches + undetected-chromedriver 三 repo README，均一次成功）；产出 T21-anti-bot-detection-stealth.md |
++| 2026-07-21 | 21 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T22 | done；webfetch 3 页（ZAP AF 官方文档 + DDG 检索 + playwright-zap-dast raw README，均一次成功）；产出 T22-e2e-security-testing-zap.md |
+
+[0m
+[0m$ [0mwc -l knowledge/T22-e2e-security-testing-zap.md && grep -c '^| 2026' STATE.md
+60 knowledge/T22-e2e-security-testing-zap.md
+20
+[0m
+迭代完成。
+
+- **任务**：T22（P2，队列中位置最靠上的 pending）→ done
+- **研究**：webfetch 3 页——ZAP Automation Framework 官方文档、DDG 生态检索、playwright-zap-dast README（raw），均一次成功
+- **产出**：`knowledge/T22-e2e-security-testing-zap.md`（60 行），核心结论：Playwright 流量经 ZAP 代理做被动扫描（零额外用例成本）+ storageState 认证态双用 + AF 单 YAML 驱动 + exitStatus 风险门禁嵌 CI；主动扫描用 sequence-import(HAR) 保序，直接对应按序操作场景
+- **已更新**：INDEX.md +1 行；QUEUE.md T22→done；STATE.md iteration 21、last_task T22、日志维持 20 行
+- 队列剩余 pending：T23、T24

@@ -1,0 +1,128 @@
+[0m
+> build · kimi-k3
+[0m
+[0m→ [0mRead PROMPT.md
+[0m→ [0mRead STATE.md
+[0m→ [0mRead QUEUE.md
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -15,9 +15,9 @@
+ | ID | 优先级 | 状态 | 研究主题 | 产出文件 |
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T36 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→CDP/BiDi 网络模拟，共 36 篇） | —— |
+ | T37 | P0 | done | View Transitions API e2e：startViewTransition 跨页/同页动画的就绪信号与完成断言、capture 快照伪元素覆盖、transition.skipTransition() 降级路径、Mozilla/Chrome 差异适配 | knowledge/T37-view-transitions-api-e2e.md |
+-| T38 | P0 | pending | PWA/offline-first e2e 全生命周期：install→activate→fetch 事件链编排、Cache Storage API 断言、Background Sync/Periodic Sync 触发注入、App Manifest 安装性验证、beforeinstallprompt 自动化 | knowledge/T38-pwa-offline-first-e2e.md |
++| T38 | P0 | in_progress | PWA/offline-first e2e 全生命周期：install→activate→fetch 事件链编排、Cache Storage API 断言、Background Sync/Periodic Sync 触发注入、App Manifest 安装性验证、beforeinstallprompt 自动化 | knowledge/T38-pwa-offline-first-e2e.md |
+ | T39 | P0 | pending | 现代 HTML 声明式 API e2e（Popover/Dialog/Invoker）：popovertargetaction/commandfor 属性驱动交互、::backdrop 层叠断言、invoker 指令与表单关联、SelectMenu 组件自定义 option 流 | knowledge/T39-modern-html-declarative-api-e2e.md |
+ | T40 | P1 | pending | Core Web Vitals / INP 性能 e2e 监控：Interaction to Next Paint 事件延迟采集、LCP/LCP sub-parts 时序链、CLS 布局偏移累计窗口、Lighthouse user-flow 插桩、性能金丝雀门禁 | knowledge/T40-core-web-vitals-inp-e2e.md |
+ | T41 | P1 | pending | 错误边界与崩溃恢复 e2e：React ErrorBoundary 捕获链逐层断言、全局 error/unhandledrejection 事件织入、错误上报 SDK 回放验证、Sentry/DataDog span 关联测试步、优雅降级 UI 就绪性 | knowledge/T41-error-boundary-crash-recovery-e2e.md |
+ | T42 | P1 | pending | replay.io 时间旅行调试 + e2e 流水线集成：录制回放调试根因、CI 环境 replay 浏览器部署、flaky 归因时间回溯、日志与录屏时间码对齐、replay devtools API 程序化提取 | knowledge/T42-replay-time-travel-e2e.md |
+
+[0m
+[0m→ [0mRead knowledge/INDEX.md[90m [limit=20, offset=1][0m
+PLAN：选 T38（P0，pending 中最靠前）→ 置 `in_progress`。
+RESEARCH：抓取 3 个目标页面（Playwright SW 支持、SW 生命周期、Workbox 测试方法论）。
+[0m% [0mWebFetch https://playwright.dev/docs/service-workers
+[0m% [0mWebFetch https://web.dev/articles/service-worker-lifecycle
+[0m✗ [0mWebFetch https://developer.chrome.com/docs/workbox/testing-service-workers failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://developer.chrome.com/docs/workbox/testing-service-workers)
+第 3 页 404，补 1 次目标抓取（Workbox Background Sync 模块，覆盖同步触发注入）。
+[0m% [0mWebFetch https://developer.chrome.com/docs/workbox/modules/workbox-background-sync
+研究完成（3 页成功 + 1 次 404 补抓）。RECORD：写笔记与索引。
+[0m→ [0mRead knowledge/INDEX.md[90m [offset=36][0m
+[0m
+[0m← [0mWrite knowledge/T38-pwa-offline-first-e2e.md
+Wrote file successfully.
+[0m
+[0m← [0mEdit knowledge/INDEX.md
+Index: /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
++++ /Users/rt/Documents/e2e-ui-testing/knowledge/INDEX.md
+@@ -38,4 +38,5 @@
+ | T34 | AI 原生功能 e2e：断言成本梯度（锚定→embedding→judge）、context-recall/relevance/faithfulness RAG 三件套、golden 基线回归、mock LLM 保主流程确定性 | 2026-07-21 | T34-ai-native-features-e2e.md |
+ | T35 | i18n/l10n e2e：locale×黄金流程矩阵+pseudo-locale 门禁（en-XA 漏翻/截断/RTL 序三合一）、formatjs verify 静态前置、Intl-oracle 格式断言、RTL 成对快照 | 2026-07-21 | T35-i18n-l10n-automated-e2e.md |
+ | T36 | CDP/BiDi 深度网络模拟：emulateNetworkConditionsByRule 按 URL 首命中限速+overrideNetworkState 分离 navigator 态、BiDi addIntercept/failRequest 降级三段式、SW 激活等待与 bypass 归因、offline-first 按序流程剧本 | 2026-07-21 | T36-cdp-bidi-network-emulation.md |
+ | T37 | View Transitions e2e：updateCallbackDone/ready/finished 三 promise 作断言锚点、addInitScript 钩子化 __vt 有序日志、skipTransition/禁动画双层用例分离、overlay 吞点击须等 finished、reduced-motion/Firefox 降级成对断言 | 2026-07-21 | T37-view-transitions-api-e2e.md |
++| T38 | PWA/offline-first e2e：SW 激活等待第 0 步就绪信号、request.serviceWorker() 事件归因+fromServiceWorker 接管断言、Cache 三件套快照、sync 三法注入（测试钩子 replayRequests 确定性首选）、beforeinstallprompt 真实/合成双轨 | 2026-07-21 | T38-pwa-offline-first-e2e.md |
+
+[0m
+[0m← [0mEdit QUEUE.md
+Index: /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/QUEUE.md
++++ /Users/rt/Documents/e2e-ui-testing/QUEUE.md
+@@ -15,9 +15,9 @@
+ | ID | 优先级 | 状态 | 研究主题 | 产出文件 |
+ |----|--------|------|----------|----------|
+ | —— | —— | 已归档 | T01~T36 全部 done，参见 knowledge/INDEX.md（Playwright 最佳实践→CDP/BiDi 网络模拟，共 36 篇） | —— |
+ | T37 | P0 | done | View Transitions API e2e：startViewTransition 跨页/同页动画的就绪信号与完成断言、capture 快照伪元素覆盖、transition.skipTransition() 降级路径、Mozilla/Chrome 差异适配 | knowledge/T37-view-transitions-api-e2e.md |
+-| T38 | P0 | in_progress | PWA/offline-first e2e 全生命周期：install→activate→fetch 事件链编排、Cache Storage API 断言、Background Sync/Periodic Sync 触发注入、App Manifest 安装性验证、beforeinstallprompt 自动化 | knowledge/T38-pwa-offline-first-e2e.md |
++| T38 | P0 | done | PWA/offline-first e2e 全生命周期：install→activate→fetch 事件链编排、Cache Storage API 断言、Background Sync/Periodic Sync 触发注入、App Manifest 安装性验证、beforeinstallprompt 自动化 | knowledge/T38-pwa-offline-first-e2e.md |
+ | T39 | P0 | pending | 现代 HTML 声明式 API e2e（Popover/Dialog/Invoker）：popovertargetaction/commandfor 属性驱动交互、::backdrop 层叠断言、invoker 指令与表单关联、SelectMenu 组件自定义 option 流 | knowledge/T39-modern-html-declarative-api-e2e.md |
+ | T40 | P1 | pending | Core Web Vitals / INP 性能 e2e 监控：Interaction to Next Paint 事件延迟采集、LCP/LCP sub-parts 时序链、CLS 布局偏移累计窗口、Lighthouse user-flow 插桩、性能金丝雀门禁 | knowledge/T40-core-web-vitals-inp-e2e.md |
+ | T41 | P1 | pending | 错误边界与崩溃恢复 e2e：React ErrorBoundary 捕获链逐层断言、全局 error/unhandledrejection 事件织入、错误上报 SDK 回放验证、Sentry/DataDog span 关联测试步、优雅降级 UI 就绪性 | knowledge/T41-error-boundary-crash-recovery-e2e.md |
+ | T42 | P1 | pending | replay.io 时间旅行调试 + e2e 流水线集成：录制回放调试根因、CI 环境 replay 浏览器部署、flaky 归因时间回溯、日志与录屏时间码对齐、replay devtools API 程序化提取 | knowledge/T42-replay-time-travel-e2e.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -26,10 +26,10 @@
+ 
+ ## 当前状态
+ 
+ state: PLAN
+-iteration: 36
+-last_task: T37
++iteration: 37
++last_task: T38
+ updated_at: 2026-07-21
+ 
+ ## 转换日志（只保留最近 20 行）
+ 
+
+[0m
+REFLECT：更新 QUEUE 与 STATE。
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -34,9 +34,8 @@
+ ## 转换日志（只保留最近 20 行）
+ 
+ | 时间 | 迭代 | 迁移 | 任务 | 备注 |
+ |------|------|------|------|------|
+-| 2026-07-21 | 18 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T18 | done；webfetch 3 页（Playwright sharding + parallel 成功，merge-reports 页 404 但内容已含于 sharding 页）；产出 T18-e2e-performance-parallel-sharding.md |
+ | 2026-07-21 | 19 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T20 | done；webfetch 3 页（DDG 检索 + Tracetest docs + endformdev raw README，均一次成功；修正 T19 状态残留为 done）；产出 T20-e2e-observability-otel-traces.md（76 行） |
+ | 2026-07-21 | 18 | REFLECT→PLAN | T19 | 人工补账：iter-18 进程卡死被终止，T19 笔记已完成（60 行），标记 done |
+ | 2026-07-21 | 20 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T21 | done；webfetch 3 页（stealth 插件 + rebrowser-patches + undetected-chromedriver 三 repo README，均一次成功）；产出 T21-anti-bot-detection-stealth.md |
+ | 2026-07-21 | 21 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T22 | done；webfetch 3 页（ZAP AF 官方文档 + DDG 检索 + playwright-zap-dast raw README，均一次成功）；产出 T22-e2e-security-testing-zap.md |
+
+[0m
+[0m← [0mEdit STATE.md
+Index: /Users/rt/Documents/e2e-ui-testing/STATE.md
+===================================================================
+--- /Users/rt/Documents/e2e-ui-testing/STATE.md
++++ /Users/rt/Documents/e2e-ui-testing/STATE.md
+@@ -53,4 +53,5 @@
+ | 2026-07-21 | 33 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T34 | done；webfetch 3 页（promptfoo model-graded 文档 + DeepEval quickstart 成功，RAGAS getstarted 内容稀薄仅作索引）；产出 T34-ai-native-features-e2e.md（94 行） |
+ | 2026-07-21 | 34 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T35 | done；webfetch 3 页（Playwright emulation 文档 + FormatJS CLI 文档 + RTL Styling 101，均一次成功）；产出 T35-i18n-l10n-automated-e2e.md（约 90 行） |
+ | 2026-07-21 | 35 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T36 | done；webfetch 3 页（CDP Network 域 + W3C BiDi 规范 + Playwright SW 文档，均一次成功）；产出 T36-cdp-bidi-network-emulation.md；队列已清空待再生成 |
+ | 2026-07-21 | 36 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T37 | done；webfetch 3 页（MDN VT API 总览 + Chrome 实现指南 + MDN ViewTransition 接口，均一次成功）；产出 T37-view-transitions-api-e2e.md（约 100 行） |
++| 2026-07-21 | 37 | PLAN→RESEARCH→RECORD→REFLECT→PLAN | T38 | done；webfetch 4 次（Playwright SW + web.dev 生命周期一次成功；Workbox testing 页 404 改 background-sync 模块页成功）；产出 T38-pwa-offline-first-e2e.md（约 75 行） |
+
+[0m
+迭代完成（T38，iteration 37）：
+
+- **PLAN**：取 P0 最靠前 pending 任务 T38（PWA/offline-first e2e 全生命周期）
+- **RESEARCH**：webfetch 4 次——Playwright SW 文档、web.dev SW 生命周期一次成功；Workbox testing 页 404，改 background-sync 模块页成功
+- **RECORD**：产出 `knowledge/T38-pwa-offline-first-e2e.md`（约 75 行），INDEX 追加 1 行。核心结论：Playwright 管生命周期/网络层 + evaluate 管 Cache/IDB 断言 + 测试钩子注入 sync/install 事件；SW activated 为按序流程第 0 步就绪信号
+- **REFLECT**：QUEUE T38→done；STATE iteration 36→37、日志维持 20 行
